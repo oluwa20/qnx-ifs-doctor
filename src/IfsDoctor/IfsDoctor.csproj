@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>qnx-ifs-doctor</AssemblyName>
+    <RootNamespace>IfsDoctor</RootNamespace>
+    <Version>0.1.0</Version>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>qnx-ifs-doctor</ToolCommandName>
+    <PackageId>QnxIfsDoctor</PackageId>
+    <Description>Pre-flight checks for QNX 8.0 mkifs buildfiles: missing files, CPU mismatches, missing shared libraries and boot-script programs, caught before you build or boot the image.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+</Project>

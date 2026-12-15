@@ -1,0 +1,29 @@
+# hello-sensor image for QNX SDP 8.0 on x86_64 (QEMU or a PC).
+# The corrected version of broken.build. IFS Doctor finds no errors here,
+# and mkifs builds it:
+#   qnx-ifs-doctor check fixed.build
+#   mkifs fixed.build hello-sensor.ifs
+
+[image=0x00200000]
+[virtual=x86_64,multiboot +compress] .bootstrap = {
+    startup-x86 -v
+    [+keeplinked] PATH=/proc/boot LD_LIBRARY_PATH=/proc/boot procnto-smp-instr -v
+}
+
+[+script] .script = {
+    # Fix 1: give dynamically linked programs their runtime linker.
+    procmgr_symlink ../../proc/boot/libc.so /usr/lib/ldqnx-64.so.2
+    display_msg Welcome to the hello-sensor image
+    devc-pty &
+    hello-sensor 5
+    ksh
+}
+
+[perms=0755]
+libc.so
+# Fix 2: hello-sensor links against libm.
+libm.so
+# Fix 3: the script starts devc-pty, so it must be in the image.
+devc-pty
+ksh
+hello-sensor

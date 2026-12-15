@@ -1,0 +1,10 @@
+bin/
+obj/
+*.ifs
+*.sarif
+TestResults/
+.vs/
+.vscode/
+*.user
+examples/hello-sensor/hello-sensor
+examples/hello-sensor/hello-sensor.exe

@@ -1,0 +1,22 @@
+# hello-sensor image for QNX SDP 8.0 on x86_64 (QEMU or a PC).
+# This version has three mistakes in it. Run IFS Doctor on it to find them:
+#   qnx-ifs-doctor check broken.build
+# Then compare with fixed.build.
+
+[image=0x00200000]
+[virtual=x86_64,multiboot +compress] .bootstrap = {
+    startup-x86 -v
+    [+keeplinked] PATH=/proc/boot LD_LIBRARY_PATH=/proc/boot procnto-smp-instr -v
+}
+
+[+script] .script = {
+    display_msg Welcome to the hello-sensor image
+    devc-pty &
+    hello-sensor 5
+    ksh
+}
+
+[perms=0755]
+libc.so
+ksh
+hello-sensor
