@@ -9,7 +9,9 @@ public class AnalyzerTests : IDisposable
     private readonly FakeSysroot _s = new();
     public void Dispose() => _s.Dispose();
 
-    private const string Good = """
+    // Normalised to LF: on Windows, git may check this file out with CRLF, and the tests
+    // below edit this text with "\n"-based Replace calls.
+    private static readonly string Good = """
         [virtual=aarch64le,elf +compress] .bootstrap = {
             startup-qemu-virt -v
             [+keeplinked] PATH=/proc/boot LD_LIBRARY_PATH=/proc/boot procnto-smp-instr -v
@@ -28,7 +30,7 @@ public class AnalyzerTests : IDisposable
         sensord
         devc-pty
         ksh
-        """;
+        """.ReplaceLineEndings("\n");
 
     private AnalysisResult Run(string text, string? cpu = null)
     {
